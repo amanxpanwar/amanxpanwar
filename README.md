@@ -15,35 +15,6 @@
 
 ---
 
-### 🛠️ What I do
-
-Software developer at **Bytive Technologies** with 1.5 years of production experience. I build the backend for **PC Jeweller**, a listed jewellery company:
-
-- 💰 **Pricing engine:** prices 3 lakh+ product variants from the live gold rate
-- 🏬 **Store sync:** keeps 51 retail stores in sync with the website over Azure Service Bus
-- 💳 **Payments:** PayU and VoucherGram integration with hash verification and idempotent webhooks
-- ⚡ **Performance:** cut the product listing page from **4 s to 86 ms** by changing how the data is stored
-
-### 🚀 Projects
-
-| Project | What it does |
-|---|---|
-| [**ticket-master**](https://github.com/amanxpanwar/ticket-master) | Ticket booking with microservices that sells each seat exactly once under heavy concurrency: Redis holds, a compare-and-swap UPDATE and a UNIQUE constraint as the last guard. Queue admission, outbox pattern, payment reconciliation. |
-| [**url-shortner**](https://github.com/amanxpanwar/url-shortner) | URL shortener with Base62 codes, Redis cache-aside with stampede protection, and async click analytics on Redis Streams. |
-
-**How ticket-master stops double-booking:**
-
-```mermaid
-flowchart LR
-    U[50 buyers, 1 seat] --> G[Gateway<br/>rate limit]
-    G --> L1[1. Redis hold<br/>atomic Lua + TTL]
-    L1 --> L2[2. Conditional UPDATE<br/>WHERE status = 'available']
-    L2 --> L3[3. UNIQUE constraint<br/>on seat + event]
-    L3 --> OK[✅ 1 booking<br/>49 × 409]
-```
-
-System design write-ups for each project are on my [portfolio](https://aman-portfolio-indol.vercel.app/).
-
 ### 🧰 Tech
 
 <p>
@@ -53,5 +24,4 @@ System design write-ups for each project are on my [portfolio](https://aman-port
 ### 📈 Right now
 
 - Learning: distributed systems and system design in depth
-- Open to: backend roles in Bangalore
 
